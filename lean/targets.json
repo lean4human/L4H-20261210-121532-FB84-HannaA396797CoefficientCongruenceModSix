@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121532-FB84-HannaA396797CoefficientCongruenceModSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in x\\mathbb{Z}[[x]]$ be the integer formal power series defined by\n$$A(x)=x+A^{\\circ 3}(x)\\,A^{\\circ 4}(x).$$\nHere $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$. The two iterates on the right are multiplied as formal power series.\n\nPaul D. Hanna conjectured that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+          "title": "Hanna’s modulo 6 coefficient conjecture for OEIS A396797",
+          "value": "The congruence determines the reduction of the whole generating series modulo 6 as $x/(1-x)$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in x\\mathbb{Z}[[x]]$ 是由下式确定的整系数形式幂级数。\n$$A(x)=x+A^{\\circ 3}(x)\\,A^{\\circ 4}(x).$$\n其中 $A^{\\circ k}$ 表示 $A$ 的 $k$ 次复合迭代。等式右边的两个迭代级数按形式幂级数的乘法相乘。\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{6}$。",
+          "title": "Hanna 关于 OEIS A396797 的系数模 6 猜想",
+          "value": "这一同余确定整个生成级数模 6 后为 $x/(1-x)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396797, first COMMENTS paragraph (%C), “Conjecture: a(n) = 1 (mod 6) for n >= 1.” The defining equation is in NAME (%N) and FORMULA (1.a) (%F).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A396797. The entry records that Shiva Priyan Shanmuga Sundaram proved both congruence conjectures in his 2026 paper, with the proof notice dated September 13, 2026. TrureTuring proved this first conjecture for all positive indices in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The accompanying generating_equation and generating_unique identify the series with the OEIS defining equation.",
+        "revision": "fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
+        "sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee"
+      },
+      "state": "preparing",
+      "target_digest": "3e21948441f6321106e3ea5c79e7724b9e7a3713d36e97018c8aabd8b8da1f32"
+    }
+  }
 }
