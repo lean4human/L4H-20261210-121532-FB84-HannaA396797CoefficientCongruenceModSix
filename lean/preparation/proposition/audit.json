@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series type includes degree zero. The separate constant-coefficient premise and positive index guard enforce the starting degree in the source expansion.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient in the conclusion is read from this same series A, as expressed by coeff n A.",
+      "definitions": "An element of PowerSeries ℤ has an integer coefficient at each natural degree. The README defines a(n) as the coefficient at degree n by its ordinary formal series expansion.",
+      "dependencies": "Mathlib supplies PowerSeries ℤ and coeff. The fixed upstream generatingSeries and its characterization corroborate the identification with OEIS FORMULA (1.a).",
+      "hypotheses": "The ring is integral in the sense of having coefficients in ℤ. The next premise requires zero constant coefficient and thus membership in xℤ[[x]].",
+      "nonvacuity": "The pinned generatingSeries has type PowerSeries ℤ and generating_equation certifies that it satisfies both defining premises.",
+      "quantifiers": "The source denotes the uniquely specified series by A. The Lean binder ranges over all integer formal power series, restricted by the next two hypotheses.",
+      "scope_and_credit": "The expansion is from Hanna’s FORMULA paragraph at archived HTML line 247, and belongs to the series used in the first COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the coefficient is exactly zero by hypothesis. The target imposes the residue assertion only at degrees at least one.",
+      "clause": "zero-constant",
+      "conclusion": "The zero constant term is a defining premise. The claimed residue one concerns the coefficients at positive degrees.",
+      "definitions": "Evaluation of a formal power series at zero is its constant coefficient. Equivalently A is divisible by x in ℤ[[x]].",
+      "dependencies": "Mathlib constantCoeff projects degree zero, and the zero-constant premise supports formal substitution in the defining equation.",
+      "hypotheses": "The displayed expansion starts at degree one, so the source series has zero constant term. This condition also permits formal self-substitution.",
+      "nonvacuity": "The first conjunct of the pinned generating_equation explicitly provides zero constant coefficient for generatingSeries.",
+      "quantifiers": "The constant-term premise applies to every candidate A in the universal implication before any coefficient index n is introduced.",
+      "scope_and_credit": "This premise comes from Hanna’s positive-degree generating series in FORMULA, archived line 247, and is made explicit in the frozen README.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the definition gives X, and at k = 1 substitution into X gives A. Higher natural iterates are obtained by successive substitution.",
+      "clause": "composition",
+      "conclusion": "In the equation A396797.iterate A 3 and A396797.iterate A 4 are the two compositional iterates specified by the source.",
+      "definitions": "Zero iterations give the identity X. Substituting A into the previous iterate produces A composed with itself one additional time.",
+      "dependencies": "Mathlib supplies subst and X. The fixed upstream file uses the same zero and successor structure in iterate_constant and map_iterates.",
+      "hypotheses": "Under constantCoeff A = 0, substitution of A for X is defined as formal composition in the integer series ring.",
+      "nonvacuity": "The supplied integral solution has zero constant term, so the iterates with counts three and four in its defining equation admit formal substitution.",
+      "quantifiers": "The iteration parameter ranges over natural counts in the Lean definition. The fixed-point equation uses the two particular counts 3 and 4.",
+      "scope_and_credit": "Hanna defines A^n as iteration in FORMULA, archived line 247. Negative iteration belongs to the separately stated second conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both iterates have zero constant coefficient. Their product begins in degree at least two, so the equation is consistent with A(0) = 0 and forces coeff 1 A = 1.",
+      "clause": "fixed-equation",
+      "conclusion": "The equation is used as a premise of the positive-index coefficient conclusion. Its right hand side is X plus the product of the two iterates.",
+      "definitions": "The formal indeterminate is X. The adjacent factors in the display and the Lean multiplication denote ordinary formal power series multiplication.",
+      "dependencies": "Mathlib provides addition and the Cauchy product of power series. The fixed upstream generating_unique accepts precisely this equation with its compositional iterate.",
+      "hypotheses": "The functional identity and zero constant term are the two defining premises in the Lean implication over the integer power series ring.",
+      "nonvacuity": "The pinned generating_equation gives an integral solution of the equation, and generating_unique shows the two defining premises determine it uniquely.",
+      "quantifiers": "For each candidate A the same series identity is required and the iterate counts are fixed at three and four before n is quantified.",
+      "scope_and_credit": "Hanna’s NAME and FORMULA (1.a), archived lines 131 and 249, give the third and fourth iterates followed by their product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes degree one, excludes degree zero, and has no upper degree limit. This matches the first COMMENTS paragraph exactly.",
+      "clause": "positive-index-congruence",
+      "conclusion": "The target asserts the congruence itself, positively, at every allowed coefficient index. The fixed hanna_conjecture concludes a n % 6 = 1 with the same bound.",
+      "definitions": "Here a(n) is coeff n A. The Euclidean remainder of an integer modulo positive 6 equals 1 precisely when the integer is congruent to 1 modulo 6.",
+      "dependencies": "Mathlib supplies coefficient extraction and integer remainder. At the pinned commit, coeff_mk identifies the coefficient with a n and hanna_conjecture gives the residue.",
+      "hypotheses": "The only index premise is 1 ≤ n, after A is required to have zero constant term and to satisfy the stated series equation.",
+      "nonvacuity": "A satisfying series exists by generating_equation and n = 1 is in the domain. Its low-degree behavior is consistent with the bound, while the conclusion is universal.",
+      "quantifiers": "All integers n with n ≥ 1 are precisely the positive natural numbers. Lean’s universal natural binder with the lower bound covers each such index.",
+      "scope_and_credit": "Hanna stated this in COMMENTS paragraph one at archived line 200. Sundaram is credited for the written solution and the fixed TrureTuring theorem covers this first conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9313fe0f251e75d0e3e5c174e39dff2080fb9ec11818fabe160753e7d5aadfe",
+  "repository": "lean4human/L4H-20261210-121532-FB84-HannaA396797CoefficientCongruenceModSix",
+  "reviewer_operation": "site-review-illK_vODb_y-avdoVRuN8MvWjCXzuDAZqhlzU7ztV2Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five anchored clauses account for the ordinary integer coefficient expansion, vanishing constant term, composition convention, third–fourth iterate product equation, universal positive index bound and residue one. The fixed existence and uniqueness declarations identify the named source series with the Lean hypotheses. The independently stated second COMMENTS conjecture has the additional all-integer iteration quantifier and is not part of this registration.",
+  "source_digest": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee",
+  "target_id": "proposition"
+}

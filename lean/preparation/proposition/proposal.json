@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in x\\mathbb{Z}[[x]]$ be the integer formal power series defined by",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The defining equation is in $\\mathbb{Z}[[x]]$ with $A(0)=0$.",
+      "id": "zero-constant",
+      "lean_fragment": "constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$.",
+      "id": "composition",
+      "lean_fragment": "noncomputable def A396797.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (A396797.iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+A^{\\circ 3}(x)\\,A^{\\circ 4}(x).$$",
+      "id": "fixed-equation",
+      "lean_fragment": "A = X + A396797.iterate A 3 * A396797.iterate A 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Paul D. Hanna conjectured that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+      "id": "positive-index-congruence",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → coeff n A % 6 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the first conjecture as a universal implication for zero-constant integer series satisfying FORMULA (1.a), with the conclusion at every positive index.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A396797. The entry credits Sundaram (2026) with the written solution to both conjectures. The fixed TrureTuring declaration gives a formal proof of the first conjecture.",
+      "motivation": "Hanna asks for a uniform residue of the coefficients of a formal series defined using two compositional iterates. A positive answer identifies its reduction modulo six with the geometric series having coefficient one in every positive degree.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in x\\mathbb{Z}[[x]]$ be the integer formal power series defined by\n$$A(x)=x+A^{\\circ 3}(x)\\,A^{\\circ 4}(x).$$\nHere $A^{\\circ k}$ is the $k$-fold compositional iterate of $A$. The two iterates on the right are multiplied as formal power series.\n\nPaul D. Hanna conjectured that $a(n)\\equiv 1\\pmod{6}$ for every integer $n\\ge 1$.",
+      "title": "Hanna’s modulo 6 coefficient conjecture for OEIS A396797"
+    },
+    "zh": {
+      "contribution": "冻结目标将 COMMENTS 第一条猜想表为全称蕴含：任一零常数项整系数形式幂级数，只要满足 FORMULA (1.a)，则每个正下标的系数除以六的余数都是一。",
+      "credit": "Paul D. Hanna 在 OEIS A396797 提出猜想。条目将两条猜想的书面解答归于 Sundaram（2026）。固定的 TrureTuring 声明给出第一条猜想的形式化证明。",
+      "motivation": "Hanna 问的是由两个复合迭代的乘积定义的形式幂级数，其每个正下标系数是否都有相同的模六余数。肯定答案将模六约化确定为每个正次项系数均为一的几何级数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in x\\mathbb{Z}[[x]]$ 是由下式确定的整系数形式幂级数。\n$$A(x)=x+A^{\\circ 3}(x)\\,A^{\\circ 4}(x).$$\n其中 $A^{\\circ k}$ 表示 $A$ 的 $k$ 次复合迭代。等式右边的两个迭代级数按形式幂级数的乘法相乘。\n\nPaul D. Hanna 猜想，对每个整数 $n\\ge 1$，都有 $a(n)\\equiv 1\\pmod{6}$。",
+      "title": "Hanna 关于 OEIS A396797 的系数模 6 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121532-FB84-HannaA396797CoefficientCongruenceModSix",
+  "review_scope": {
+    "boundary_cases": "The constant coefficient is fixed at zero and excluded from the congruence. At n = 1 the product of the two zero-constant iterates contributes zero, leaving the coefficient 1 of X. The recursion starts at the identity X.",
+    "correspondence": {
+      "conclusion": "For each positive index n, Lean requires coeff n A % 6 = 1. With positive divisor 6 and representative 1, this is the original congruence a(n) ≡ 1 (mod 6).",
+      "correspondence": "The source names one series. The pinned generating_equation and generating_unique show that exactly one integer power series meets the two Lean hypotheses, so the universal implication identifies the same series and residue assertion.",
+      "definitions": "The coefficients belong to the ordinary integer power series A. Its k-fold composition starts with X at k = 0 and substitutes A at each successor. The third and fourth iterates are multiplied as formal series.",
+      "hypotheses": "Lean quantifies over PowerSeries ℤ, assumes constantCoeff A = 0 and the equation A = X + A396797.iterate A 3 * A396797.iterate A 4, and requires n ≥ 1 for the coefficient conclusion.",
+      "reviewer": "site-review-illK_vODb_y-avdoVRuN8MvWjCXzuDAZqhlzU7ztV2Q",
+      "scope": "The target covers the first COMMENTS paragraph, equivalently k = 1 of the second paragraph. The independently stated all-integer-iterate conjecture has its own quantifier and inverse iterates and is outside this target.",
+      "source_statement": "OEIS A396797, first COMMENTS paragraph, asks whether a(n) is congruent to 1 modulo 6 for every n at least 1. NAME and FORMULA (1.a) specify the generating series."
+    },
+    "dependencies": "The frozen target imports Mathlib for formal power series, substitution and integer remainder. The proof adapter separately imports the pinned TrureTuring module and invokes generating_unique and hanna_conjecture.",
+    "domains": "The power series ring has integer coefficients. Composition counts in this target are natural numbers and the equation uses 3 and 4. Indexing by natural n with 1 ≤ n is equivalent to indexing by positive integers.",
+    "nonvacuity": "At the cited commit, generating_equation supplies a zero-constant integral solution and generating_unique identifies every solution of these hypotheses. The congruence is the separate assertion to be proved.",
+    "preparer": "site-publication-fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
+    "reviewer": "site-review-illK_vODb_y-avdoVRuN8MvWjCXzuDAZqhlzU7ztV2Q",
+    "source_sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee",
+    "target_digest": "3e21948441f6321106e3ea5c79e7724b9e7a3713d36e97018c8aabd8b8da1f32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396797, first COMMENTS paragraph (%C), “Conjecture: a(n) = 1 (mod 6) for n >= 1.” The defining equation is in NAME (%N) and FORMULA (1.a) (%F).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the coefficient congruence in OEIS A396797. The entry records that Shiva Priyan Shanmuga Sundaram proved both congruence conjectures in his 2026 paper, with the proof notice dated September 13, 2026. TrureTuring proved this first conjecture for all positive indices in hanna_conjecture at commit 1161e97e2525bf5f234321685d4420c8c52f30a4. The accompanying generating_equation and generating_unique identify the series with the OEIS defining equation.",
+    "revision": "fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
+    "sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee"
+  },
+  "source_digest": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee",
+  "sources": {
+    "README.md": {
+      "sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- The zeroth iterate is X. Each successor substitutes A for X. -/\nnoncomputable def A396797.iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (A396797.iterate A k).subst A\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 0 →\n    A = X + A396797.iterate A 3 * A396797.iterate A 4 →\n    ∀ n : ℕ, 1 ≤ n → coeff n A % 6 = 1\n",
+    "state": "preparing",
+    "target_digest": "3e21948441f6321106e3ea5c79e7724b9e7a3713d36e97018c8aabd8b8da1f32"
+  },
+  "target_id": "proposition"
+}
