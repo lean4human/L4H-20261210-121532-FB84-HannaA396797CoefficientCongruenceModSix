@@ -24,6 +24,30 @@
           "value": "这一同余确定整个生成级数模 6 后为 $x/(1-x)$。"
         }
       },
+      "review": {
+        "boundary_cases": "The constant coefficient is fixed at zero and excluded from the congruence. At n = 1 the product of the two zero-constant iterates contributes zero, leaving the coefficient 1 of X. The recursion starts at the identity X.",
+        "correspondence": {
+          "conclusion": "For each positive index n, Lean requires coeff n A % 6 = 1. With positive divisor 6 and representative 1, this is the original congruence a(n) ≡ 1 (mod 6).",
+          "correspondence": "The source names one series. The pinned generating_equation and generating_unique show that exactly one integer power series meets the two Lean hypotheses, so the universal implication identifies the same series and residue assertion.",
+          "definitions": "The coefficients belong to the ordinary integer power series A. Its k-fold composition starts with X at k = 0 and substitutes A at each successor. The third and fourth iterates are multiplied as formal series.",
+          "hypotheses": "Lean quantifies over PowerSeries ℤ, assumes constantCoeff A = 0 and the equation A = X + A396797.iterate A 3 * A396797.iterate A 4, and requires n ≥ 1 for the coefficient conclusion.",
+          "reviewer": "site-review-illK_vODb_y-avdoVRuN8MvWjCXzuDAZqhlzU7ztV2Q",
+          "scope": "The target covers the first COMMENTS paragraph, equivalently k = 1 of the second paragraph. The independently stated all-integer-iterate conjecture has its own quantifier and inverse iterates and is outside this target.",
+          "source_statement": "OEIS A396797, first COMMENTS paragraph, asks whether a(n) is congruent to 1 modulo 6 for every n at least 1. NAME and FORMULA (1.a) specify the generating series."
+        },
+        "dependencies": "The frozen target imports Mathlib for formal power series, substitution and integer remainder. The proof adapter separately imports the pinned TrureTuring module and invokes generating_unique and hanna_conjecture.",
+        "domains": "The power series ring has integer coefficients. Composition counts in this target are natural numbers and the equation uses 3 and 4. Indexing by natural n with 1 ≤ n is equivalent to indexing by positive integers.",
+        "evidence": {
+          "audit_sha256": "775ab80d36b8960316ea73d38d30ebb4b6d7d1de8a25aec598842a45aed16d80",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9313fe0f251e75d0e3e5c174e39dff2080fb9ec11818fabe160753e7d5aadfe"
+        },
+        "nonvacuity": "At the cited commit, generating_equation supplies a zero-constant integral solution and generating_unique identifies every solution of these hypotheses. The congruence is the separate assertion to be proved.",
+        "preparer": "site-publication-fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
+        "reviewer": "site-review-illK_vODb_y-avdoVRuN8MvWjCXzuDAZqhlzU7ztV2Q",
+        "source_sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee",
+        "target_digest": "3e21948441f6321106e3ea5c79e7724b9e7a3713d36e97018c8aabd8b8da1f32"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "fd2806a18a3c4670c0dba5037ed8650d5a6f868b",
         "sha256": "b635f6adaa0fddcbb2403136e52c30a5cd3a282ea72422e269f922ae34045dee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e21948441f6321106e3ea5c79e7724b9e7a3713d36e97018c8aabd8b8da1f32"
     }
   }
